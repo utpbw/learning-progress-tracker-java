@@ -38,6 +38,8 @@ public class Main {
                 runFind(scanner, service);
             } else if (trimmed.equalsIgnoreCase("statistics")) {
                 runStatistics(scanner, service);
+            } else if (trimmed.equalsIgnoreCase("notify")) {
+                System.out.println(service.getNotifications());
             } else {
                 System.out.println("Error: unknown command!");
             }

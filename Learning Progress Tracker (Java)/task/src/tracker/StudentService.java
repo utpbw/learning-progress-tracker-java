@@ -23,6 +23,7 @@ public class StudentService {
     private final List<Student> students = new ArrayList<>();
     private final Map<String, Student> byId = new LinkedHashMap<>();
     private final Map<String, Student> byEmail = new LinkedHashMap<>();
+    private final Set<String> notifiedPairs = new LinkedHashSet<>(); // "id:courseIdx" pairs already notified
     private int nextId = 10000;
 
     /**
@@ -179,6 +180,35 @@ public class StudentService {
               .append("\t").append(pct).append("%");
         }
 
+        return sb.toString();
+    }
+
+    /**
+     * Emits congratulation messages for every (student, course) completion that
+     * has not yet been notified, then prints a total. Each trigger fires only once.
+     *
+     * @return the full notification block as a single string ready for printing
+     */
+    public String getNotifications() {
+        StringBuilder sb = new StringBuilder();
+        Set<String> notifiedStudents = new LinkedHashSet<>();
+
+        for (Student s : students) {
+            int[] pts = s.getPoints();
+            for (int i = 0; i < 4; i++) {
+                String key = s.getId() + ":" + i;
+                if (pts[i] >= MAX_POINTS[i] && !notifiedPairs.contains(key)) {
+                    notifiedPairs.add(key);
+                    notifiedStudents.add(s.getId());
+                    sb.append("To: ").append(s.getEmail()).append("\n")
+                      .append("Re: Your Learning Progress\n")
+                      .append("Hello, ").append(s.getFirstName()).append(" ").append(s.getLastName())
+                      .append("! You have accomplished our ").append(COURSE_NAMES[i]).append(" course!\n");
+                }
+            }
+        }
+
+        sb.append("Total ").append(notifiedStudents.size()).append(" students have been notified.");
         return sb.toString();
     }
 
