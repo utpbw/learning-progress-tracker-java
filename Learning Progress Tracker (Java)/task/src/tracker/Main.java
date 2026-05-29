@@ -36,6 +36,8 @@ public class Main {
                 runAddPoints(scanner, service);
             } else if (trimmed.equalsIgnoreCase("find")) {
                 runFind(scanner, service);
+            } else if (trimmed.equalsIgnoreCase("statistics")) {
+                runStatistics(scanner, service);
             } else {
                 System.out.println("Error: unknown command!");
             }
@@ -58,9 +60,7 @@ public class Main {
 
             String result = service.addStudent(trimmed);
             System.out.println(result);
-            if ("The student has been added.".equals(result)) {
-                count++;
-            }
+            if ("The student has been added.".equals(result)) count++;
         }
     }
 
@@ -72,10 +72,7 @@ public class Main {
             String line = scanner.nextLine();
             String trimmed = line.trim();
 
-            if (trimmed.equalsIgnoreCase("back")) {
-                return;
-            }
-
+            if (trimmed.equalsIgnoreCase("back")) return;
             System.out.println(service.addPoints(trimmed));
         }
     }
@@ -88,11 +85,24 @@ public class Main {
             String line = scanner.nextLine();
             String trimmed = line.trim();
 
-            if (trimmed.equalsIgnoreCase("back")) {
-                return;
-            }
-
+            if (trimmed.equalsIgnoreCase("back")) return;
             System.out.println(service.findStudent(trimmed));
+        }
+    }
+
+    /**
+     * Prints the statistics summary then enters a sub-loop where course names
+     * show per-course details and "back" returns to the main menu.
+     */
+    private static void runStatistics(Scanner scanner, StudentService service) {
+        System.out.println(service.getStatisticsSummary());
+
+        while (true) {
+            String line = scanner.nextLine();
+            String trimmed = line.trim();
+
+            if (trimmed.equalsIgnoreCase("back")) return;
+            System.out.println(service.getCourseDetail(trimmed));
         }
     }
 }
