@@ -22,15 +22,12 @@ public class CredentialValidator {
     );
 
     /**
-     * Validates a credential string and returns the appropriate response message.
+     * Checks credential format and returns an error message, or {@code null} if valid.
      * Parsing: first whitespace-separated token is the first name, last token is
      * the email, all middle tokens together form the last name.
-     *
-     * @param input raw credential line (already trimmed)
-     * @return message to display to the user
      */
-    public static String validate(String input) {
-        if (input.isBlank()) {
+    public static String validateFormat(String input) {
+        if (input == null || input.isBlank()) {
             return "Incorrect credentials.";
         }
 
@@ -39,10 +36,7 @@ public class CredentialValidator {
             return "Incorrect credentials.";
         }
 
-        String firstName = parts[0];
-        String email = parts[parts.length - 1];
-
-        if (!isValidName(firstName)) {
+        if (!isValidName(parts[0])) {
             return "Incorrect first name.";
         }
 
@@ -52,11 +46,11 @@ public class CredentialValidator {
             }
         }
 
-        if (!isValidEmail(email)) {
+        if (!isValidEmail(parts[parts.length - 1])) {
             return "Incorrect email.";
         }
 
-        return "The student has been added.";
+        return null;
     }
 
     private static boolean isValidName(String name) {
